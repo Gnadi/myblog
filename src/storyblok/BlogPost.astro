@@ -1,14 +1,13 @@
 ---
-import { storyblokEditable, renderRichText } from '@storyblok/astro'
-const { blok } = Astro.props
-const content = renderRichText(blok.content)
+import { StoryblokRichText } from './registry'
+const { block, editable } = Astro.props
 ---
-<article {...storyblokEditable(blok)}>
-    <h1 class="lg:text-center text-4xl tracking-tight text-balance font-light font-display text-black dark:text-white md:text-6xl">
-        {blok.title}
+<article {...editable}>
+    <h1 class="lg:text-center text-4xl tracking-tight text-balance font-display text-black dark:text-white md:text-6xl!">
+        {block.title}
     </h1>
     <p class="lg:text-center max-w-2xl mt-3 mx-auto text-zinc-500 dark:text-zinc-400">
-        <em>{blok.description}</em>
+        <em>{block.description}</em>
     </p>
-    <Fragment set:html={content} />
+    {block.content && <StoryblokRichText document={block.content} />}
 </article>

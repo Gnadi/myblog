@@ -1,11 +1,9 @@
 import rss from '@astrojs/rss';
-import { useStoryblokApi } from '@storyblok/astro';
 import { getAllStories } from '../utils/storyblok';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 export async function GET(context: any) {
-  const sbApi = useStoryblokApi();
-  const stories = await getAllStories(sbApi, {
+  const stories = await getAllStories({
     version: 'published',
     starts_with: 'blog/',
   });

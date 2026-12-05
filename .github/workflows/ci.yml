@@ -14,14 +14,13 @@ jobs:
     env:
       STORYBLOK_TOKEN: ${{ secrets.STORYBLOK_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          # Astro 5 still accepts Node 20, but the portfolio is already on
-          # Astro 6, which requires >=22.12.0. Running both on 22 means the
-          # next major here is not a CI surprise.
-          node-version: 22
+          # Astro 7 requires Node >=22.23.4 (see "engines" in package.json).
+          # 24 is the current LTS line.
+          node-version: 24
           cache: npm
 
       - run: npm ci
