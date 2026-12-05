@@ -108,7 +108,7 @@ const {
     </script>
   </head>
   <body class="bg-white dark:bg-gray-900 flex flex-col min-h-screen">
-    <main class="flex-grow"><slot /></main>
+    <main class="grow"><slot /></main>
     {askAi && <AskAi title={title} description={description} url={url} />}
     <Footer />
   </body>

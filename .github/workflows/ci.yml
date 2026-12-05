@@ -14,13 +14,13 @@ jobs:
     env:
       STORYBLOK_TOKEN: ${{ secrets.STORYBLOK_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          # Astro 7 requires Node >=22.23.4 (see "engines" in package.json);
-          # "22" resolves to the latest 22.x release, which satisfies that.
-          node-version: 22
+          # Astro 7 requires Node >=22.23.4 (see "engines" in package.json).
+          # 24 is the current LTS line.
+          node-version: 24
           cache: npm
 
       - run: npm ci

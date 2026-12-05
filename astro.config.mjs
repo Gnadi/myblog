@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 // Storyblok wird seit @storyblok/astro 11 nicht mehr als Integration
@@ -19,4 +20,7 @@ export default defineConfig({
   // with proper canonical tag" aussortiert.
   trailingSlash: 'always',
   integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

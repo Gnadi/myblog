@@ -6,7 +6,7 @@ import { getReadingTime } from '../utils/readingTime';
 // wird; `blokdata` übergeben die Seiten direkt.
 const { blokdata, editable } = Astro.props;
 
-const posts = (blokdata?.stories ?? []).map((story: any) => {
+const posts = ((blokdata?.stories ?? []) as any[]).map((story) => {
     return {
         title: story.content.title,
         date: new Date(story.published_at).toLocaleDateString("de-AT", {dateStyle: "medium"}),
