@@ -1,5 +1,4 @@
 import type { APIRoute } from "astro";
-import { useStoryblokApi } from "@storyblok/astro";
 import { getAllStories, contentVersion } from "../utils/storyblok";
 import { renderLlmsTxt, type Story } from "../utils/llmsTxt";
 
@@ -9,8 +8,7 @@ import { renderLlmsTxt, type Story } from "../utils/llmsTxt";
  * `renderLlmsTxt`.
  */
 export const GET: APIRoute = async () => {
-  const sbApi = useStoryblokApi();
-  const stories: Story[] = await getAllStories(sbApi, {
+  const stories: Story[] = await getAllStories({
     version: contentVersion,
     starts_with: "blog/",
   });

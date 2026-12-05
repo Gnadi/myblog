@@ -1,11 +1,12 @@
 ---
-import { storyblokEditable } from '@storyblok/astro'
 import EntriesOne from "../components/entries/EntriesOne.astro";
 import { getReadingTime } from '../utils/readingTime';
 
-const { blokdata, blok } = Astro.props;
+// `block`/`editable` kommen, wenn die Liste als Storyblok-Block gerendert
+// wird; `blokdata` übergeben die Seiten direkt.
+const { blokdata, editable } = Astro.props;
 
-const posts = blokdata.stories.map(story => {
+const posts = (blokdata?.stories ?? []).map((story: any) => {
     return {
         title: story.content.title,
         date: new Date(story.published_at).toLocaleDateString("de-AT", {dateStyle: "medium"}),
@@ -17,7 +18,7 @@ const posts = blokdata.stories.map(story => {
     }
 })
 ---
-<ul class="grid grid-cols-1 mt-12 gap-3 gap-y-24 lg:grid-cols-2 sm:grid-cols-2" {...(blok ? storyblokEditable(blok) : {})}>
+<ul class="grid grid-cols-1 mt-12 gap-3 gap-y-24 lg:grid-cols-2 sm:grid-cols-2" {...(editable ?? {})}>
     {posts.map(((post, index) => (
             <EntriesOne
                     url={post.slug}

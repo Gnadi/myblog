@@ -3,22 +3,15 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Hero from "@/components/landing/Hero.astro";
 import Cta from "@/components/global/Cta.astro";
 import BlogPostList from "../storyblok/BlogPostList.astro";
-import { useStoryblokApi } from "@storyblok/astro";
-import { getAllStories, contentVersion } from "../utils/storyblok";
+import { getAllStories, getTagNames, contentVersion } from "../utils/storyblok";
 import { SITE_DESCRIPTION, SITE_URL } from "../consts";
 import { breadcrumbNode, collectionPageNode } from "../lib/schema";
 
-const storyblokApi = useStoryblokApi();
-const stories = await getAllStories(storyblokApi, {
+const stories = await getAllStories({
   version: contentVersion,
   starts_with: "blog/",
 });
-const { data: tagData } = await storyblokApi.get("cdn/tags", {
-  version: contentVersion,
-});
-const uniqueTags: string[] = [
-  ...new Set<string>(tagData.tags.map((tag: { name: string }) => tag.name)),
-];
+const uniqueTags = await getTagNames();
 
 const canonical = `${SITE_URL}/`;
 const schema = [

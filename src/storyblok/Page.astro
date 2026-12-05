@@ -1,13 +1,11 @@
 ---
-import { storyblokEditable } from '@storyblok/astro'
-import StoryblokComponent from "@storyblok/astro/StoryblokComponent.astro";
-const { blok } = Astro.props
+import type { StoryblokBlockData } from '@storyblok/astro'
+import { StoryblokBlock } from './registry'
+const { block, editable } = Astro.props
 ---
 
-<main {...storyblokEditable(blok)}>
+<main {...editable}>
     {
-        blok.body?.map((blok) => {
-            return <StoryblokComponent blok={blok} />
-        })
+        block.body?.map((child: StoryblokBlockData) => <StoryblokBlock block={child} />)
     }
 </main>

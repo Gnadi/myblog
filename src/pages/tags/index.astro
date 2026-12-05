@@ -1,18 +1,11 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import {useStoryblokApi} from "@storyblok/astro";
 import Hero from "../../components/landing/Hero.astro";
-import { contentVersion } from "../../utils/storyblok";
+import { getTagNames } from "../../utils/storyblok";
 import { SITE_URL } from "../../consts";
 import { breadcrumbNode, collectionPageNode } from "../../lib/schema";
 
-const storyblokApi = useStoryblokApi();
-const { data } = await storyblokApi.get('cdn/tags', {
-  version: contentVersion,
-})
-const uniqueTags: string[] = [
-  ...new Set<string>(data.tags.map((tag: { name: string }) => tag.name)),
-];
+const uniqueTags = await getTagNames();
 
 const DESCRIPTION =
   "Alle Themen im Blog von Johannes Gnadlinger — von Familienalltag über Essen bis zu Technik.";
