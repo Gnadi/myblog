@@ -53,8 +53,6 @@ const {
       schema={schema}
       noindex={noindex}
     />
-    <Analytics />
-    <SpeedInsights />
     <style is:global>
       /* Nur während des Theme-Wechsels aktiv (Attribut setzt der ThemeToggle),
          damit nicht dauerhaft jedes Element eine Transition trägt. */
@@ -111,5 +109,11 @@ const {
     <main class="grow"><slot /></main>
     {askAi && <AskAi title={title} description={description} url={url} />}
     <Footer />
+    <!-- Im body statt im head: Die Komponenten rendern eigene Elemente
+         (<vercel-analytics>), an denen der HTML-Parser den head vorzeitig
+         schließt – alles danach, auch die CSP-<meta>, landete sonst im body
+         und die CSP würde vom Browser ignoriert. -->
+    <Analytics />
+    <SpeedInsights />
   </body>
 </html>
